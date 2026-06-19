@@ -138,6 +138,15 @@ export default function CambioApp() {
       }
       setLobby(next);
     } catch (err) {
+      if (err.message?.toLowerCase().includes("room not found")) {
+        setError(
+          "This room no longer exists — the server may have restarted. Please create a new room."
+        );
+        setLobby(null);
+        setPlayerToken(null);
+        setSessionMode("local");
+        return;
+      }
       setError(err.message);
     }
   }
